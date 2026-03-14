@@ -1,0 +1,109 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  name         String
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  sessions     Session[]
+}
+
+model Client {
+  id          String    @id @default(cuid())
+  name        String
+  phone       String
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  sessions    Session[]
+}
+
+model Profile {
+  id           String         @id @default(cuid())
+  name         String
+  age          Int
+  location     String
+  bio          String
+  availability String
+  isActive     Boolean        @default(true)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  images       ProfileImage[]
+  viewLogs     ViewLog[]
+  sessions     SessionProfile[]
+}
+
+model ProfileImage {
+  id           String         @id @default(cuid())
+  profileId    String
+  profile      Profile        @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  s3Key        String
+  isPrimary    Boolean        @default(false)
+  order        Int            @default(0)
+  createdAt    DateTime       @default(now())
+  imageViewLogs ImageViewLog[]
+}
+
+model Session {
+  id             String           @id @default(cuid())
+  sessionCode    String           @unique
+  clientId       String
+  client         Client           @relation(fields: [clientId], references: [id])
+  adminId        String
+  admin          Admin            @relation(fields: [adminId], references: [id])
+  durationMinutes Int             @default(15)
+  startedAt      DateTime?
+  expiresAt      DateTime?
+  ipAddress      String?
+  fingerprint    String?
+  isActive       Boolean          @default(true)
+  isRevoked      Boolean          @default(false)
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  profiles       SessionProfile[]
+  viewLogs       ViewLog[]
+  imageViewLogs  ImageViewLog[]
+}
+
+model SessionProfile {
+  id        String   @id @default(cuid())
+  sessionId String
+  session   Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  profileId String
+  profile   Profile  @relation(fields: [profileId], references: [id])
+  @@unique([sessionId, profileId])
+}
+
+model ViewLog {
+  id          String   @id @default(cuid())
+  sessionId   String
+  session     Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  profileId   String
+  profile     Profile  @relation(fields: [profileId], references: [id])
+  viewCount   Int      @default(0)
+  totalSeconds Int     @default(0)
+  firstViewed DateTime @default(now())
+  lastViewed  DateTime @default(now())
+  @@unique([sessionId, profileId])
+}
+
+model ImageViewLog {
+  id              String       @id @default(cuid())
+  sessionId       String
+  session         Session      @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  imageId         String
+  image           ProfileImage @relation(fields: [imageId], references: [id])
+  revealCount     Int          @default(0)
+  totalRevealSeconds Int       @default(0)
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+  @@unique([sessionId, imageId])
+}

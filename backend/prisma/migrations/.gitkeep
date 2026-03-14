@@ -1,0 +1,2 @@
+# Prisma migrations are auto-generated.
+# Run: cd backend && npx prisma migrate dev --name init

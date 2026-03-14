@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  --charcoal: #1C1C1C;
+  --gold: #C6A75A;
+  --ivory: #F5F5F5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #1C1C1C;
+  color: #F5F5F5;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, .font-serif {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+/* Luxury scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #1C1C1C; }
+::-webkit-scrollbar-thumb { background: #C6A75A; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #D4B96A; }
+
+/* Gold divider */
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #C6A75A, transparent);
+}
+
+/* Blur protection */
+.image-protected {
+  filter: blur(12px);
+  transition: filter 0.3s ease;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.image-revealed {
+  filter: blur(0px);
+  transition: filter 0.2s ease;
+}
+
+/* Prevent right-click on images */
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* Loading skeleton */
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #2A2A2A 25%, #333 50%, #2A2A2A 75%);
+  background-size: 1000px 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Countdown timer glow */
+.timer-critical {
+  animation: timerPulse 1s ease-in-out infinite;
+}
+
+@keyframes timerPulse {
+  0%, 100% { color: #ef4444; }
+  50% { color: #fca5a5; text-shadow: 0 0 8px rgba(239, 68, 68, 0.5); }
+}
+
+/* Card hover */
+.profile-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.profile-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(198, 167, 90, 0.3);
+}
+
+/* Input gold focus */
+.input-gold:focus {
+  outline: none;
+  border-color: #C6A75A;
+  box-shadow: 0 0 0 2px rgba(198, 167, 90, 0.2);
+}
+
+/* Watermark canvas */
+.watermark-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Disable text selection on client pages */
+.no-select {
+  -webkit-user-select: none;
+  user-select: none;
+}
